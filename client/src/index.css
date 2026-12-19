@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nn-primary: #00E5FF;
+  --nn-secondary: #8B5CF6;
+  --nn-accent: #2563EB;
+}
+
+@layer base {
+  html {
+    background-color: #050816;
+    color: #F1F5F9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050816;
+    color: #F1F5F9;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--nn-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Futuristic subtle cyber grid */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(11, 18, 32, 0.84), rgba(5, 8, 22, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.6);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  box-shadow: 0 14px 42px rgba(0, 229, 255, 0.12), 0 0 0 1px rgba(0, 229, 255, 0.15);
+}
+
+.text-gradient-nexus {
+  background: linear-gradient(120deg, var(--nn-primary), #F1F5F9 48%, var(--nn-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes hero-portrait-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-portrait-scan {
+  0% {
+    transform: translateY(-120%);
+  }
+  75%, 100% {
+    transform: translateY(480%);
+  }
+}
+
+.hero-portrait-orbit {
+  animation: hero-portrait-orbit 24s linear infinite;
+}
+
+.hero-portrait-scan {
+  animation: hero-portrait-scan 5s ease-in-out infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

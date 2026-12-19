@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Build outputs
+dist/
+server/dist/
+client/dist/
+
+# Environment variables
+.env
+server/.env
+client/.env
+*.local
+
+# Local runtime DB & uploaded files
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+server/storage/certificates/*
+server/storage/resumes/*
+server/storage/projects/*
+server/storage/achievements/*
+server/storage/profile/*
+server/storage/internships/*
+!server/storage/**/.gitkeep
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
