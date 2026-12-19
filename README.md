@@ -82,7 +82,7 @@ npm run dev
 - Configure `CLIENT_ORIGIN` and `PUBLIC_SITE_URL` to your deployed frontend domain.
 
 ### Frontend (Vercel / Netlify)
-- Update `vercel.json` destination URL to your deployed backend URL, or set `VITE_API_BASE_URL` if calling the API cross-origin.
+- The Vercel `/api` rewrite targets `https://neural-nexus-api-abc1.onrender.com` by default. If your backend hostname changes, update the destination in `vercel.json`, or set `VITE_API_BASE_URL` to call the API cross-origin.
 - Build directory: `client`, build command: `npm run build`, output: `client/dist`.
 
 ---
